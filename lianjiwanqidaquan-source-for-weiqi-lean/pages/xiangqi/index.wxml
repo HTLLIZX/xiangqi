@@ -1,0 +1,64 @@
+<view class="page">
+  <view class="topbar">
+    <view class="title-row">
+      <text class="title">中国象棋</text>
+      <text class="turn-pill {{turn}}">{{turnLabel}}</text>
+    </view>
+    <view class="status-row">
+      <text class="status {{gameOver ? 'over' : ''}}">{{statusText}}</text>
+      <text wx:if="{{checkText}}" class="check">{{checkText}}</text>
+    </view>
+    <view wx:if="{{isRoomMode || isAiMode}}" class="room-row {{canControlTurn ? 'active' : ''}}">
+      <text class="room-tag">{{modeTagText}}</text>
+      <text class="room-text">你执{{playerSideLabel}} · {{controlHintText}}</text>
+    </view>
+  </view>
+
+  <view class="board-shell">
+    <view class="board">
+      <view class="palace palace-top">
+        <view class="palace-diagonal down"></view>
+        <view class="palace-diagonal up"></view>
+      </view>
+      <view class="palace palace-bottom">
+        <view class="palace-diagonal down"></view>
+        <view class="palace-diagonal up"></view>
+      </view>
+      <view class="river-label">
+        <text>楚河</text>
+        <text>汉界</text>
+      </view>
+      <view
+        wx:for="{{points}}"
+        wx:key="key"
+        class="point {{item.edgeClass}} {{item.riverClass}} {{item.selected ? 'selected' : ''}} {{item.target ? 'target' : ''}} {{item.lastMoveTo ? 'last-move' : ''}}"
+        data-row="{{item.row}}"
+        data-col="{{item.col}}"
+        bindtap="onPointTap"
+      >
+        <view wx:if="{{item.marker}}" class="cross-marker {{item.markerClass}}">
+          <view class="marker-corner top-left"></view>
+          <view class="marker-corner top-right"></view>
+          <view class="marker-corner bottom-left"></view>
+          <view class="marker-corner bottom-right"></view>
+        </view>
+        <view wx:if="{{item.lastMoveFrom}}" class="move-origin-dot"></view>
+        <view wx:if="{{item.target && !item.piece}}" class="target-dot"></view>
+        <view wx:if="{{item.piece}}" class="piece {{item.piece.color}} {{item.selected ? 'piece-selected' : ''}} {{item.target ? 'piece-target' : ''}} {{item.lastMoveTo ? 'piece-last-move' : ''}}">
+          <view wx:if="{{item.lastMoveTo}}" class="move-halo"></view>
+          <text>{{item.piece.text}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="controls">
+    <button class="control-btn primary" bindtap="restart">新局</button>
+    <button class="control-btn" bindtap="undo" disabled="{{!canUndo}}">悔棋</button>
+  </view>
+
+  <scroll-view class="move-log" scroll-y>
+    <view wx:if="{{!historyText.length}}" class="empty-log">棋谱</view>
+    <view wx:for="{{historyText}}" wx:key="index" class="log-row">{{item}}</view>
+  </scroll-view>
+</view>

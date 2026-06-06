@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/xiangqi/index",
+    "pages/weiqi/index",
+    "pages/gomoku/index",
+    "pages/room/index",
+    "pages/ai/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "联机棋类大全",
+    "navigationBarBackgroundColor": "#8f1f16",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f2eadc"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,37 @@
+<view class="page">
+  <view class="header">
+    <view class="brand-row">
+      <image class="brand-icon" src="/assets/app-icon-circle-safe-144.png" mode="aspectFill"></image>
+      <view class="brand-copy">
+        <text class="eyebrow">联机棋类大全</text>
+        <text class="title">棋类大厅</text>
+        <text class="subtitle">中国象棋、围棋、五子棋</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="game-list">
+    <view class="game-card {{item.tone}}" wx:for="{{games}}" wx:key="id">
+      <view class="game-main">
+        <view class="piece-stack">
+          <view class="piece-mark" wx:for="{{item.pieces}}" wx:for-item="piece" wx:key="*this">{{piece}}</view>
+        </view>
+        <view class="game-copy">
+          <view class="game-title-row">
+            <text class="game-name">{{item.name}}</text>
+            <text class="status {{item.playable ? 'ready' : 'pending'}}">{{item.status}}</text>
+          </view>
+          <text class="game-subtitle">{{item.subtitle}}</text>
+          <text class="game-desc">{{item.desc}}</text>
+        </view>
+      </view>
+
+      <view class="actions">
+        <button class="action primary" data-id="{{item.id}}" bindtap="startLocal">{{item.playable ? '本地双人' : '筹备中'}}</button>
+        <button class="action ai" data-id="{{item.id}}" bindtap="startAi">人机对战</button>
+        <button class="action" data-id="{{item.id}}" bindtap="createRoom">创建房间</button>
+        <button class="action" data-id="{{item.id}}" bindtap="joinRoom">加入房间</button>
+      </view>
+    </view>
+  </view>
+</view>

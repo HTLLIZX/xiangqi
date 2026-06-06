@@ -1,0 +1,250 @@
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 28rpx 24rpx 40rpx;
+  background: #f0e6d6;
+  color: #28231e;
+}
+
+.room-header,
+.room-panel,
+.actions {
+  width: 690rpx;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.room-header {
+  margin-bottom: 20rpx;
+}
+
+.title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18rpx;
+}
+
+.eyebrow {
+  display: block;
+  color: #8d3a28;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.title {
+  display: block;
+  margin-top: 6rpx;
+  color: #221d19;
+  font-size: 44rpx;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.status {
+  flex-shrink: 0;
+  margin-top: 8rpx;
+  padding: 7rpx 16rpx;
+  border-radius: 999rpx;
+  background: #a8291e;
+  color: #fff;
+  font-size: 22rpx;
+  font-weight: 800;
+}
+
+.desc {
+  display: block;
+  margin-top: 16rpx;
+  color: #6d5f53;
+  font-size: 26rpx;
+  line-height: 1.45;
+}
+
+.room-panel {
+  box-sizing: border-box;
+  margin-bottom: 18rpx;
+  padding: 22rpx;
+  border: 2rpx solid rgba(92, 69, 47, 0.18);
+  border-radius: 8rpx;
+  background: rgba(255, 250, 241, 0.9);
+  box-shadow: 0 10rpx 24rpx rgba(60, 42, 24, 0.08);
+}
+
+.panel-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-title {
+  color: #29231d;
+  font-size: 28rpx;
+  font-weight: 900;
+}
+
+.text-button {
+  height: 54rpx;
+  margin: 0;
+  padding: 0 20rpx;
+  border: 2rpx solid #d4bfa5;
+  border-radius: 8rpx;
+  background: #fff7ea;
+  color: #7a3f27;
+  font-size: 24rpx;
+  font-weight: 800;
+  line-height: 54rpx;
+}
+
+.room-code {
+  margin-top: 18rpx;
+  padding: 22rpx;
+  border-radius: 8rpx;
+  background: #2b2520;
+  color: #ffd36b;
+  font-size: 56rpx;
+  font-weight: 900;
+  letter-spacing: 8rpx;
+  line-height: 1;
+  text-align: center;
+}
+
+.join-box {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 18rpx;
+}
+
+.room-input {
+  flex: 1;
+  height: 72rpx;
+  padding: 0 18rpx;
+  border: 2rpx solid #cdb79f;
+  border-radius: 8rpx;
+  background: #fff;
+  color: #2d2924;
+  font-size: 30rpx;
+  font-weight: 800;
+  letter-spacing: 4rpx;
+}
+
+.join-button {
+  width: 132rpx;
+  height: 72rpx;
+  margin: 0;
+  border-radius: 8rpx;
+  background: #a8291e;
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: 800;
+  line-height: 72rpx;
+}
+
+.seat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14rpx;
+  margin-top: 18rpx;
+}
+
+.seat-card {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 16rpx;
+  border: 2rpx solid #d2bea6;
+  border-radius: 8rpx;
+  background: #fff7ea;
+}
+
+.seat-card.selected {
+  border-color: #a8291e;
+  background: #fff0e7;
+  box-shadow: 0 0 0 4rpx rgba(168, 41, 30, 0.08);
+}
+
+.seat-piece {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58rpx;
+  height: 58rpx;
+  margin-right: 12rpx;
+  border: 3rpx solid #624028;
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: radial-gradient(circle at 38% 26%, #fff2cf 0%, #d9a858 80%);
+  color: #a8291e;
+  font-size: 30rpx;
+  font-weight: 900;
+}
+
+.seat-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.seat-name {
+  color: #2d2924;
+  font-size: 26rpx;
+  font-weight: 900;
+}
+
+.seat-state {
+  margin-top: 4rpx;
+  color: #807065;
+  font-size: 22rpx;
+}
+
+.timeline {
+  margin-top: 18rpx;
+}
+
+.timeline-row {
+  display: flex;
+  align-items: center;
+  min-height: 48rpx;
+  color: #75675b;
+  font-size: 24rpx;
+}
+
+.timeline-row.done {
+  color: #2d6a4f;
+}
+
+.dot {
+  width: 16rpx;
+  height: 16rpx;
+  margin-right: 14rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14rpx;
+}
+
+.primary-action,
+.secondary-action {
+  height: 76rpx;
+  margin: 0;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  font-weight: 900;
+  line-height: 76rpx;
+}
+
+.primary-action {
+  background: #a8291e;
+  color: #fff;
+}
+
+.secondary-action {
+  border: 2rpx solid #a88d6e;
+  background: #fff7ea;
+  color: #3a3028;
+}

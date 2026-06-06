@@ -1,0 +1,60 @@
+<view class="page">
+  <view class="topbar">
+    <view class="title-row">
+      <text class="title">围棋</text>
+      <text class="turn-pill {{turn}}">{{turnLabel}}</text>
+    </view>
+    <view class="status-row">
+      <text class="status {{gameOver ? 'over' : ''}}">{{statusText}}</text>
+      <text class="move-count">第 {{moveNumber}} 手</text>
+    </view>
+    <view wx:if="{{isRoomMode || isAiMode}}" class="room-row {{canControlTurn ? 'active' : ''}}">
+      <text class="room-tag">{{modeTagText}}</text>
+      <text class="room-text">你执{{playerSideLabel}} · {{controlHintText}}</text>
+    </view>
+  </view>
+
+  <view class="score-row">
+    <view class="score-item">
+      <view class="score-stone black"></view>
+      <text>黑提 {{captures.black}}</text>
+    </view>
+    <view class="score-item">
+      <view class="score-stone white"></view>
+      <text>白提 {{captures.white}}</text>
+    </view>
+  </view>
+
+  <view class="board-shell">
+    <view class="board">
+      <view class="board-grid" style="{{boardGridStyle}}">
+        <view wx:for="{{gridLines}}" wx:key="key" class="grid-line horizontal" style="{{item.horizontalStyle}}"></view>
+        <view wx:for="{{gridLines}}" wx:key="key" class="grid-line vertical" style="{{item.verticalStyle}}"></view>
+        <view
+          wx:for="{{points}}"
+          wx:key="key"
+          class="point {{item.lastMove ? 'last-move' : ''}}"
+          style="{{item.style}}"
+          data-row="{{item.row}}"
+          data-col="{{item.col}}"
+          bindtap="onPointTap"
+        >
+          <view wx:if="{{item.star && !item.stone}}" class="star-dot"></view>
+          <view wx:if="{{item.lastMove}}" class="last-dot"></view>
+          <view wx:if="{{item.stone}}" class="stone {{item.stone}}"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="controls">
+    <button class="control-btn primary" bindtap="restart">新局</button>
+    <button class="control-btn" bindtap="undo" disabled="{{!canUndo}}">悔棋</button>
+    <button class="control-btn" bindtap="pass" disabled="{{gameOver}}">停一手</button>
+  </view>
+
+  <scroll-view class="move-log" scroll-y>
+    <view wx:if="{{!historyText.length}}" class="empty-log">棋谱</view>
+    <view wx:for="{{historyText}}" wx:key="index" class="log-row">{{item}}</view>
+  </scroll-view>
+</view>

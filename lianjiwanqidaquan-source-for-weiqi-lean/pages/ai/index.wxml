@@ -1,0 +1,51 @@
+<view class="page">
+  <view class="header">
+    <text class="eyebrow">人机对战</text>
+    <text class="title">{{game.name}}</text>
+    <text class="desc">选择难度和执棋方。当前 AI 在小程序内本地计算，不需要额外服务。</text>
+  </view>
+
+  <view class="panel">
+    <text class="panel-title">难度</text>
+    <view class="option-list">
+      <view
+        wx:for="{{difficulties}}"
+        wx:key="id"
+        class="option-card {{difficulty === item.id ? 'selected' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="selectDifficulty"
+      >
+        <view class="option-main">
+          <text class="option-name">{{item.name}}</text>
+          <text class="option-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <text class="panel-title">执棋方</text>
+    <view class="side-grid">
+      <view
+        wx:for="{{sides}}"
+        wx:key="id"
+        class="side-card {{playerColor === item.id ? 'selected' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="selectSide"
+      >
+        <view class="side-piece">{{item.piece}}</view>
+        <view class="side-copy">
+          <text class="side-name">{{item.name}}</text>
+          <text class="side-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel note">
+    <text class="panel-title">说明</text>
+    <text class="note-text">{{noteText}}</text>
+  </view>
+
+  <button class="start-button" bindtap="startGame">开始对战</button>
+</view>

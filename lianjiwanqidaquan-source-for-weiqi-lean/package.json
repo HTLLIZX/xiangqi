@@ -1,0 +1,9 @@
+{
+  "name": "zhongguoxiangqi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A playable local Chinese chess WeChat Mini Program.",
+  "scripts": {
+    "test": "node tests/xiangqi.test.js && node tests/xiangqi-ai.test.js && node tests/weiqi.test.js && node tests/weiqi-ai.test.js && node tests/gomoku.test.js && node tests/gomoku-ai.test.js && node tests/page-undo.test.js"
+  }
+}
